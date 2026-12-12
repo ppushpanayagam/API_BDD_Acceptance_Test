@@ -2,11 +2,11 @@ using System.Net.Http.Json;
 
 namespace DefaultNamespace
 {
-    public class HttpClient : IApiClient
+    public class HttpApiClient : IApiClient
     {
         private readonly HttpClient  _httpClient;
 
-        public HttpClient(HttpClient httpClient)
+        public HttpApiClient(HttpClient httpClient)
         {
             _httpClient =  httpClient;
         }
@@ -18,12 +18,12 @@ namespace DefaultNamespace
 
         public async Task<HttpResponseMessage> PostAsync(string endpoint, object payload)
         {
-            return await _httpClient.PostAsync(endpoint, payload);   
+            return await _httpClient.PostAsJsonAsync(endpoint, payload);   
         }
 
         public async Task<HttpResponseMessage> PutAsync(string endpoint, object payload)
         {
-            return await _httpClient.PutAsync(endpoint, payload);
+            return await _httpClient.PutAsJsonAsync(endpoint, payload);
         }
 
         public async Task<HttpResponseMessage> DeleteAsync(string endpoint)
