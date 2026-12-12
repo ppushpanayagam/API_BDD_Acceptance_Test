@@ -1,6 +1,21 @@
 Feature: Verify Login feature
   
-  Scenario: Successfully logged in with valid credentials
-    Given User set with valid credentials
+  Scenario: Successfully log in with valid credentials
+    Given the user set with valid credentials
     When the login POST request is called
     Then the user logged in successfully
+    
+  Scenario: Failed to log in with invalid username
+      Given the user set with invalid username
+      When the login POST request is called
+      Then the user failed to log in
+      
+  Scenario: Failed to log in with invalid password
+      Given the user set with invalid password
+      When the login POST request is called
+      Then the user failed to log in
+      
+  Scenario: Failed to log in with empty password
+        Given the user set with empty credentials
+        When the login POST request is called
+        Then the user failed to log in      

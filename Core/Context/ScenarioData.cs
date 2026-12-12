@@ -7,5 +7,7 @@ namespace DefaultNamespace
         public HttpResponseMessage? Response { get; set; }
         
         public string? ResponseContent { get; set; }
+        
+        public LoginResponse? LoginResponse { get; set; }
     }
 }
