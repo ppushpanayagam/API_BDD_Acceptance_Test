@@ -1,4 +1,4 @@
-namespace API_BDD_Acceptance_Test.Models.Auth.Core.Constants;
+namespace API_BDD_Acceptance_Test.Core.Constants;
 
 public static class AuthEndpoints
 {
@@ -9,13 +9,24 @@ public static class AuthEndpoints
 public static class UserEndpoints
 {
     public const string Users = "/users";
+    public const string InvalidUsers = "/use";
     public const string AddUser = "/users/add";
+    
+    public static string GetUserById(int id)
+    {
+        return $"/users/{id}";
+    }
 }
 
 public static class ProductEndpoints
 {
     public const string Products = "/products";
     public const string SearchProducts = "/products/search";
+
+    public static string UpdateProductTitle(int id)
+    {
+        return $"/products/{id}";
+    }
 }
 
 public static class CartEndpoints

@@ -1,6 +1,6 @@
 using API_BDD_Acceptance_Test.Core.ApiClient;
-using API_BDD_Acceptance_Test.Models.Auth.Core.Constants;
-using API_BDD_Acceptance_Test.Models.Auth.Services;
+using API_BDD_Acceptance_Test.Core.Constants;
+using API_BDD_Acceptance_Test.Models.Auth;
 
 namespace API_BDD_Acceptance_Test.Services
 {
@@ -10,11 +10,7 @@ namespace API_BDD_Acceptance_Test.Services
 
         public AuthService()
         {
-            var httpClient = new System.Net.Http.HttpClient
-            {
-                BaseAddress = new Uri("https://dummyjson.com")
-            };
-            _apiClient = new HttpApiClient(httpClient);
+            _apiClient = ApiClientFactory.Create();
         }
 
         public async Task<HttpResponseMessage> Login(LoginRequest request)

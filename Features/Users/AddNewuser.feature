@@ -6,4 +6,12 @@ Feature: Verify Add New User scenarios
     Scenario: Successfully add a new user with valid details
         Given the add new user request set with valid details
         When the add new user request is called
-        Then the response status code should be 200
+        Then the response status code should be 201
+            
+            #And the created user should be retrieved by Id   ---> Not Possible with this Mock API
+            
+            
+    Scenario: Failed to add a new user with invalid endpoint
+        Given the add new user request set with valid details
+        When the add new user request is called with invalid endpoint
+        Then the response status code should be 404

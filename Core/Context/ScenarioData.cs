@@ -1,4 +1,5 @@
 using API_BDD_Acceptance_Test.Models.Auth;
+using API_BDD_Acceptance_Test.Models.Users;
 
 namespace API_BDD_Acceptance_Test.Core.Context
 {
@@ -13,5 +14,7 @@ namespace API_BDD_Acceptance_Test.Core.Context
         public LoginResponse? LoginResponse { get; set; }
         
         public GetCurrentUserResponse? GetCurrentUserResponse { get; set; }
+        
+        public GetUsersResponse? GetUsersResponse { get; set; }
     }
 }

@@ -1,4 +1,4 @@
-namespace API_BDD_Acceptance_Test.Models.Auth.Services
+namespace API_BDD_Acceptance_Test.Models.Auth
 {
     public class LoginRequest
     {

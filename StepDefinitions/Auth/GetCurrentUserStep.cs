@@ -22,7 +22,7 @@ public class GetCurrentUserStep
     [Given(@"the get current user request set with (.*) token")]
     public void GivenTheGetCurrentUserRequestSetWithInvalidAuthToken(string token)
     {
-        _scenarioData.AccessToken = AuthTokenHelper.GetToken(token);
+        _scenarioData.AccessToken = AuthHelper.GetToken(token);
     }
 
     [When(@"the get current user request is called")]

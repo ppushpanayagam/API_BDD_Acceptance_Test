@@ -11,7 +11,9 @@ Feature: Verify Current user
         Given  the get current user request set with <token> token
         When the get current user request is called 
         Then the response status code should be 401
+            And the response message should be <message>
         Examples: 
-        | token   |
-        | invalid |
-        | empty   | 
+        | token   | message                  |
+        | invalid | Invalid/Expired Token!   |
+        | empty   | Access Token is required |
+        | expired | Token Expired!           |

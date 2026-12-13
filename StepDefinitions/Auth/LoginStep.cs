@@ -2,7 +2,6 @@ using System.Net;
 using System.Text.Json;
 using API_BDD_Acceptance_Test.Core.Context;
 using API_BDD_Acceptance_Test.Models.Auth;
-using API_BDD_Acceptance_Test.Models.Auth.Services;
 using API_BDD_Acceptance_Test.Services;
 using FluentAssertions;
 using Reqnroll;

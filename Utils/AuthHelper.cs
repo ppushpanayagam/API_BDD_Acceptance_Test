@@ -1,6 +1,6 @@
 namespace API_BDD_Acceptance_Test.Utils;
 
-public static class AuthTokenHelper
+public static class AuthHelper
 {
     public static string GetToken(string tokenType)
     {

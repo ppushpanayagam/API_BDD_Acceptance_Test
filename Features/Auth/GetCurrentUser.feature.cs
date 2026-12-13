@@ -114,7 +114,7 @@ namespace API_BDD_Acceptance_Test.Features.Auth
         
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
-            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Auth/GetCurrentUser.feature.ndjson", 5);
+            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Auth/GetCurrentUser.feature.ndjson", 6);
         }
         
         [global::NUnit.Framework.TestAttribute()]
@@ -152,13 +152,15 @@ namespace API_BDD_Acceptance_Test.Features.Auth
         
         [global::NUnit.Framework.TestAttribute()]
         [global::NUnit.Framework.DescriptionAttribute("Failed to get Current logged in user with invalid auth token")]
-        [global::NUnit.Framework.TestCaseAttribute("invalid", "1", null)]
-        [global::NUnit.Framework.TestCaseAttribute("empty", "2", null)]
-        public async global::System.Threading.Tasks.Task FailedToGetCurrentLoggedInUserWithInvalidAuthToken(string token, string @__pickleIndex, string[] exampleTags)
+        [global::NUnit.Framework.TestCaseAttribute("invalid", "Invalid/Expired Token!", "1", null)]
+        [global::NUnit.Framework.TestCaseAttribute("empty", "Access Token is required", "2", null)]
+        [global::NUnit.Framework.TestCaseAttribute("expired", "Token Expired!", "3", null)]
+        public async global::System.Threading.Tasks.Task FailedToGetCurrentLoggedInUserWithInvalidAuthToken(string token, string message, string @__pickleIndex, string[] exampleTags)
         {
             string[] tagsOfScenario = exampleTags;
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             argumentsOfScenario.Add("token", token);
+            argumentsOfScenario.Add("message", message);
             string pickleIndex = @__pickleIndex;
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Failed to get Current logged in user with invalid auth token", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
@@ -184,6 +186,9 @@ namespace API_BDD_Acceptance_Test.Features.Auth
 #line hidden
 #line 13
         await testRunner.ThenAsync("the response status code should be 401", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+#line 14
+            await testRunner.AndAsync(string.Format("the response message should be {0}", message), ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
