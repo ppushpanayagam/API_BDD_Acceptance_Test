@@ -1,4 +1,5 @@
 using API_BDD_Acceptance_Test.Models.Auth;
+using API_BDD_Acceptance_Test.Models.Products;
 using API_BDD_Acceptance_Test.Models.Users;
 
 namespace API_BDD_Acceptance_Test.Core.Context
@@ -18,5 +19,9 @@ namespace API_BDD_Acceptance_Test.Core.Context
         public GetUsersResponse? GetUsersResponse { get; set; }
         
         public AddNewUserResponse? AddNewUserResponse { get; set; }
+        
+        public UpdateProductResponse? UpdateProductResponse { get; set; }
+        
+        public SearchProductResponse? SearchProductResponse { get; set; }
     }
 }

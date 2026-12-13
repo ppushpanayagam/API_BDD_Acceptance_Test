@@ -20,12 +20,14 @@ namespace API_BDD_Acceptance_Test.Features.Products
     [global::NUnit.Framework.TestFixtureAttribute()]
     [global::NUnit.Framework.DescriptionAttribute("Verify Update product details scenarios")]
     [global::NUnit.Framework.FixtureLifeCycleAttribute(global::NUnit.Framework.LifeCycle.InstancePerTestCase)]
+    [global::NUnit.Framework.CategoryAttribute("regression")]
     public partial class VerifyUpdateProductDetailsScenariosFeature
     {
         
         private global::Reqnroll.ITestRunner testRunner;
         
-        private static string[] featureTags = ((string[])(null));
+        private static string[] featureTags = new string[] {
+                "regression"};
         
         private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("en-US"), "Features/Products", "Verify Update product details scenarios", null, global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
         
@@ -105,9 +107,9 @@ namespace API_BDD_Acceptance_Test.Features.Products
         
         public virtual async global::System.Threading.Tasks.Task FeatureBackgroundAsync()
         {
-#line 3
-    #line hidden
 #line 4
+    #line hidden
+#line 5
         await testRunner.GivenAsync("the user is authenticated", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
         }
@@ -118,16 +120,16 @@ namespace API_BDD_Acceptance_Test.Features.Products
         }
         
         [global::NUnit.Framework.TestAttribute()]
-        [global::NUnit.Framework.DescriptionAttribute("Successfully update the product title with valid details")]
-        public async global::System.Threading.Tasks.Task SuccessfullyUpdateTheProductTitleWithValidDetails()
+        [global::NUnit.Framework.DescriptionAttribute("Successfully update the product title with valid product Id")]
+        public async global::System.Threading.Tasks.Task SuccessfullyUpdateTheProductTitleWithValidProductId()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             string pickleIndex = "0";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Successfully update the product title with valid details", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Successfully update the product title with valid product Id", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 6
+#line 7
     this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -137,33 +139,36 @@ namespace API_BDD_Acceptance_Test.Features.Products
             else
             {
                 await this.ScenarioStartAsync();
-#line 3
+#line 4
     await this.FeatureBackgroundAsync();
 #line hidden
-#line 7
-        await testRunner.GivenAsync("the update product reqeust set with valid details", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
-#line hidden
 #line 8
-        await testRunner.WhenAsync("the update product request is called with id 121", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+        await testRunner.GivenAsync("the update product request set with valid details", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
 #line 9
+        await testRunner.WhenAsync("the update product request is called with id 121", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 10
         await testRunner.ThenAsync("the response status code should be 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+#line 11
+            await testRunner.AndAsync("the response should have updated title of the product", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
         }
         
         [global::NUnit.Framework.TestAttribute()]
-        [global::NUnit.Framework.DescriptionAttribute("Failed to update the product title with invalid details")]
-        public async global::System.Threading.Tasks.Task FailedToUpdateTheProductTitleWithInvalidDetails()
+        [global::NUnit.Framework.DescriptionAttribute("Failed to update the product title with invalid product Id")]
+        public async global::System.Threading.Tasks.Task FailedToUpdateTheProductTitleWithInvalidProductId()
         {
             string[] tagsOfScenario = ((string[])(null));
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
             string pickleIndex = "1";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Failed to update the product title with invalid details", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Failed to update the product title with invalid product Id", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 11
+#line 13
     this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -173,16 +178,16 @@ namespace API_BDD_Acceptance_Test.Features.Products
             else
             {
                 await this.ScenarioStartAsync();
-#line 3
+#line 4
     await this.FeatureBackgroundAsync();
 #line hidden
-#line 12
-            await testRunner.GivenAsync("the update product reqeust set with valid details", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+#line 14
+            await testRunner.GivenAsync("the update product request set with valid details", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 13
+#line 15
             await testRunner.WhenAsync("the update product request is called with id 12989891", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 14
+#line 16
             await testRunner.ThenAsync("the response status code should be 404", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }

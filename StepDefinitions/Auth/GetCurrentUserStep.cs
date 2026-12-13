@@ -34,7 +34,7 @@ public class GetCurrentUserStep
     }
 
     [Then(@"the response status code should be (.*)")]
-    public void ThenTheResponseStatusCodeShouldBe()
+    public void ThenTheResponseStatusCodeShouldBe(int statusCode)
     {
         _scenarioData.GetCurrentUserResponse!.Id.Should().Be(1);
         _scenarioData.GetCurrentUserResponse!.FirstName.Should().Be("Emily");
