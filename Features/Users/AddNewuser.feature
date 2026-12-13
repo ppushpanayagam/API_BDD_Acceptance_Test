@@ -1,4 +1,4 @@
-@dev
+@regression
 Feature: Verify Add New User scenarios
 
     Background: 
