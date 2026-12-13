@@ -1,4 +1,5 @@
 using API_BDD_Acceptance_Test.Models.Auth;
+using API_BDD_Acceptance_Test.Models.Carts;
 using API_BDD_Acceptance_Test.Models.Products;
 using API_BDD_Acceptance_Test.Models.Users;
 
@@ -23,5 +24,7 @@ namespace API_BDD_Acceptance_Test.Core.Context
         public UpdateProductResponse? UpdateProductResponse { get; set; }
         
         public SearchProductResponse? SearchProductResponse { get; set; }
+        
+        public CartResponse? CartResponse { get; set; }
     }
 }
