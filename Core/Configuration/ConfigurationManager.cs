@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Configuration;
 
-namespace DefaultNamespace
+namespace API_BDD_Acceptance_Test.Models.Auth.Services
 {
     public class ConfigurationManager
     {

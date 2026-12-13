@@ -141,12 +141,9 @@ namespace API_BDD_Acceptance_Test.Features.Auth
     await this.FeatureBackgroundAsync();
 #line hidden
 #line 7
-        await testRunner.GivenAsync("the get current user request set with valid auth token", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
-#line hidden
-#line 8
         await testRunner.WhenAsync("the get current user request is called", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 9
+#line 8
         await testRunner.ThenAsync("the response status code should be 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -166,7 +163,7 @@ namespace API_BDD_Acceptance_Test.Features.Auth
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Failed to get Current logged in user with invalid auth token", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 11
+#line 10
     this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -179,13 +176,13 @@ namespace API_BDD_Acceptance_Test.Features.Auth
 #line 3
     await this.FeatureBackgroundAsync();
 #line hidden
-#line 12
-        await testRunner.GivenAsync(string.Format("the get current user rquest set with invalid {0}", token), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+#line 11
+        await testRunner.GivenAsync(string.Format("the get current user request set with {0} token", token), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 13
+#line 12
         await testRunner.WhenAsync("the get current user request is called", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 14
+#line 13
         await testRunner.ThenAsync("the response status code should be 401", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }

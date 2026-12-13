@@ -11,15 +11,15 @@
 #region Designer generated code
 #pragma warning disable
 using Reqnroll;
-namespace API_BDD_Acceptance_Test.Features.Auth
+namespace API_BDD_Acceptance_Test.Models.Auth.Features.Auth
 {
     
     
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Reqnroll", "3.0.0.0")]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::NUnit.Framework.TestFixtureAttribute()]
-    [global::NUnit.Framework.DescriptionAttribute("Verify Login feature")]
-    [global::NUnit.Framework.FixtureLifeCycleAttribute(global::NUnit.Framework.LifeCycle.InstancePerTestCase)]
+    [TestFixture()]
+    [Description("Verify Login feature")]
+    [FixtureLifeCycle(global::NUnit.Framework.LifeCycle.InstancePerTestCase)]
     public partial class VerifyLoginFeatureFeature
     {
         
@@ -32,18 +32,18 @@ namespace API_BDD_Acceptance_Test.Features.Auth
 #line 1 "Login.feature"
 #line hidden
         
-        [global::NUnit.Framework.OneTimeSetUpAttribute()]
+        [OneTimeSetUp()]
         public static async global::System.Threading.Tasks.Task FeatureSetupAsync()
         {
         }
         
-        [global::NUnit.Framework.OneTimeTearDownAttribute()]
+        [OneTimeTearDown()]
         public static async global::System.Threading.Tasks.Task FeatureTearDownAsync()
         {
             await global::Reqnroll.TestRunnerManager.ReleaseFeatureAsync(featureInfo);
         }
         
-        [global::NUnit.Framework.SetUpAttribute()]
+        [SetUp()]
         public async global::System.Threading.Tasks.Task TestInitializeAsync()
         {
             testRunner = global::Reqnroll.TestRunnerManager.GetTestRunnerForAssembly(featureHint: featureInfo);
@@ -69,7 +69,7 @@ namespace API_BDD_Acceptance_Test.Features.Auth
             }
         }
         
-        [global::NUnit.Framework.TearDownAttribute()]
+        [TearDown()]
         public async global::System.Threading.Tasks.Task TestTearDownAsync()
         {
             if ((testRunner == null))
@@ -108,8 +108,8 @@ namespace API_BDD_Acceptance_Test.Features.Auth
             return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Auth/Login.feature.ndjson", 6);
         }
         
-        [global::NUnit.Framework.TestAttribute()]
-        [global::NUnit.Framework.DescriptionAttribute("Successfully log in with valid credentials")]
+        [Test()]
+        [Description("Successfully log in with valid credentials")]
         public async global::System.Threading.Tasks.Task SuccessfullyLogInWithValidCredentials()
         {
             string[] tagsOfScenario = ((string[])(null));
@@ -141,8 +141,8 @@ namespace API_BDD_Acceptance_Test.Features.Auth
             await this.ScenarioCleanupAsync();
         }
         
-        [global::NUnit.Framework.TestAttribute()]
-        [global::NUnit.Framework.DescriptionAttribute("Failed to log in with invalid username")]
+        [Test()]
+        [Description("Failed to log in with invalid username")]
         public async global::System.Threading.Tasks.Task FailedToLogInWithInvalidUsername()
         {
             string[] tagsOfScenario = ((string[])(null));
@@ -174,8 +174,8 @@ namespace API_BDD_Acceptance_Test.Features.Auth
             await this.ScenarioCleanupAsync();
         }
         
-        [global::NUnit.Framework.TestAttribute()]
-        [global::NUnit.Framework.DescriptionAttribute("Failed to log in with invalid password")]
+        [Test()]
+        [Description("Failed to log in with invalid password")]
         public async global::System.Threading.Tasks.Task FailedToLogInWithInvalidPassword()
         {
             string[] tagsOfScenario = ((string[])(null));
@@ -207,8 +207,8 @@ namespace API_BDD_Acceptance_Test.Features.Auth
             await this.ScenarioCleanupAsync();
         }
         
-        [global::NUnit.Framework.TestAttribute()]
-        [global::NUnit.Framework.DescriptionAttribute("Failed to log in with empty password")]
+        [Test()]
+        [Description("Failed to log in with empty password")]
         public async global::System.Threading.Tasks.Task FailedToLogInWithEmptyPassword()
         {
             string[] tagsOfScenario = ((string[])(null));

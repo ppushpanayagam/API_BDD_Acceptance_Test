@@ -1,4 +1,4 @@
-namespace API_BDD_Acceptance_Test.Core.Constants;
+namespace API_BDD_Acceptance_Test.Models.Auth.Core.Constants;
 
 public static class AuthEndpoints
 {

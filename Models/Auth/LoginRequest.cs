@@ -1,4 +1,4 @@
-namespace DefaultNamespace
+namespace API_BDD_Acceptance_Test.Models.Auth.Services
 {
     public class LoginRequest
     {

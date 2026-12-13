@@ -1,4 +1,6 @@
-namespace DefaultNamespace
+using API_BDD_Acceptance_Test.Models.Auth;
+
+namespace API_BDD_Acceptance_Test.Core.Context
 {
     public class ScenarioData
     {
@@ -9,5 +11,7 @@ namespace DefaultNamespace
         public string? ResponseContent { get; set; }
         
         public LoginResponse? LoginResponse { get; set; }
+        
+        public GetCurrentUserResponse? GetCurrentUserResponse { get; set; }
     }
 }
