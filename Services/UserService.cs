@@ -19,8 +19,8 @@ public class UserService
         return await _apiClient.GetAsync(endpoint);
     }
     
-    public async Task<HttpResponseMessage> AddNewUser(AddUserRequest request)
+    public async Task<HttpResponseMessage> AddNewUser(AddUserRequest request, string endPoint =  UserEndpoints.AddUser)
     {
-        return await _apiClient.PostAsync(UserEndpoints.AddUser, request);
+        return await _apiClient.PostAsync(endPoint, request);
     }
 }

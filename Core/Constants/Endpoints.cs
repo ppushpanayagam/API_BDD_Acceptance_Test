@@ -11,6 +11,7 @@ public static class UserEndpoints
     public const string Users = "/users";
     public const string InvalidUsers = "/use";
     public const string AddUser = "/users/add";
+    public const string InvalidAddUser = "/users/addUser";
     
     public static string GetUserById(int id)
     {

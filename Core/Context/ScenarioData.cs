@@ -16,5 +16,7 @@ namespace API_BDD_Acceptance_Test.Core.Context
         public GetCurrentUserResponse? GetCurrentUserResponse { get; set; }
         
         public GetUsersResponse? GetUsersResponse { get; set; }
+        
+        public AddNewUserResponse? AddNewUserResponse { get; set; }
     }
 }
