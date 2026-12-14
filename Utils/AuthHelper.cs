@@ -13,7 +13,6 @@ public static class AuthHelper
             "fixtures",
             "AuthTokens.json");
     var json = File.ReadAllText(path);
-    Console.WriteLine(json);
     
     return JsonSerializer.Deserialize<AuthTokens>(
             json, 

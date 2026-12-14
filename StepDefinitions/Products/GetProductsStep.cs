@@ -47,5 +47,7 @@ public class GetProductsStep
     {
         var product = _scenarioData.SearchProductResponse!.Products?.Single();
         product!.Id.Should().Be(productId);
+        product.Should().NotBeNull();
+        product.Price.Should().BeGreaterThan(0);
     }
 }

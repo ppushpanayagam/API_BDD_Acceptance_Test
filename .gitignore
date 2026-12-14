@@ -2,3 +2,4 @@
 obj
 bin
 build.log
+Features/**/*.feature.cs

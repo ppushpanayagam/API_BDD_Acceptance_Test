@@ -11,8 +11,8 @@ namespace API_BDD_Acceptance_Test.Hooks
     {
        
 
-        [BeforeScenario]
-        public void CleanAllureResult()
+        [BeforeTestRun]
+        public static void CleanAllureResult()
         {
             AllureLifecycle.Instance.CleanupResultDirectory();
         }
@@ -28,7 +28,14 @@ namespace API_BDD_Acceptance_Test.Hooks
             process.StartInfo.UseShellExecute = false;
 
             process.Start();
+            var output = process.StandardOutput.ReadToEnd();
+            var error = process.StandardError.ReadToEnd();
             process.WaitForExit();
+
+            if (process.ExitCode != 0)
+            {
+                throw new Exception($"Allure Report is not generated {error}");
+            }
         }
     }
 }
