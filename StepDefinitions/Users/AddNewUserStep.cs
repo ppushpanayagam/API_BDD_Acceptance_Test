@@ -12,7 +12,7 @@ namespace API_BDD_Acceptance_Test.StepDefinitions.Users;
 [Binding]
 public class AddNewUserStep
 {
-    private AddUserRequest _addUserRequest;
+    private AddUserRequest? _addUserRequest;
     private readonly ScenarioData _scenarioData;
     private readonly UserService? _userService;
 
@@ -40,7 +40,7 @@ public class AddNewUserStep
     public async Task WhenTheAddNewUserRequestIsCalledWithInvalidEndpoint()
     {
         _scenarioData.Response = await _userService!.AddNewUser(
-            _addUserRequest, UserEndpoints.InvalidAddUser);
+            _addUserRequest ?? throw new InvalidOperationException("Add User Request was not initiated"), UserEndpoints.InvalidAddUser);
     }
 
     [Then(@"the response should have id for created user")]
@@ -52,7 +52,7 @@ public class AddNewUserStep
     [Then(@"the response should have created user details")]
     public void ThenTheResponseShouldHaveCreatedUserDetails()
     {
-        _scenarioData.AddNewUserResponse!.FirstName.Should().Be(_addUserRequest.FirstName);
+        _scenarioData.AddNewUserResponse!.FirstName.Should().Be(_addUserRequest!.FirstName);
         _scenarioData.AddNewUserResponse!.LastName.Should().Be(_addUserRequest.LastName);
     }
 }
