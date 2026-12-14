@@ -1,9 +1,6 @@
 @regression
 Feature: Verify Update product details scenarios
 
-    Background: 
-        Given the user is authenticated
-        
     Scenario: Successfully update the product title with valid product Id
         Given the update product request set with valid details
         When the update product request is called with id 121

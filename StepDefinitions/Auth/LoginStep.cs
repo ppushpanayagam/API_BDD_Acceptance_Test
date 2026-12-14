@@ -21,7 +21,7 @@ namespace API_BDD_Acceptance_Test.StepDefinitions.Auth
         public LoginStep(ScenarioData scenarioData, AuthService authService)
         {
             _scenarioData = scenarioData;
-            _authService = new AuthService();
+            _authService = authService;
         }
 
         [Given(@"the user set with valid credentials")]

@@ -1,9 +1,6 @@
 @regression
 Feature: Verify Get Users Scenarios
 
-    Background: 
-        Given the user is authenticated
-
     Scenario: Successfully get all the users
         When the get users request is called
         Then there should be 6 users with "Red" hair

@@ -4,19 +4,33 @@ namespace API_BDD_Acceptance_Test.Utils;
 
 public static class AuthHelper
 {
-    private static readonly AuthTokens Tokens = 
-        JsonSerializer.Deserialize<AuthTokens>(
-            File.ReadAllText(Path.Combine(AppContext.BaseDirectory, 
-                "fixtures",
-                "AuthTokens.json")))
+    private static readonly AuthTokens Tokens = LoadToken();
+
+    private static AuthTokens LoadToken()
+    {
+        var path = Path.Combine(
+            AppContext.BaseDirectory,
+            "fixtures",
+            "AuthTokens.json");
+    var json = File.ReadAllText(path);
+    Console.WriteLine(json);
+    
+    return JsonSerializer.Deserialize<AuthTokens>(
+            json, 
+            new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            })
         ?? throw new InvalidOperationException("Unable to load AuthTokens.json");
+    }
+    
     
     public static string GetToken(string tokenType)
     {
         return tokenType.ToLower() switch
         {
             "invalid" => Tokens.InvalidToken,
-            "empty" => Tokens.EmptyToken,
+            "empty" => string.Empty,
             "expired" => Tokens.ExpiredToken,
             _=> throw new ArgumentException($"Invalid token type: {tokenType}")
         };

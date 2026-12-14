@@ -1,9 +1,6 @@
 @regression
 Feature: Verify Get product scenarios
     
-    Background: 
-        Given the user is authenticated
-        
     Scenario: Successfully get the product with product name
         When the get product request is called with valid parameter "iPhone 13 Pro"
         Then the response status code should be 200

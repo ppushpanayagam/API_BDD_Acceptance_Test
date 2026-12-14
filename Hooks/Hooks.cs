@@ -1,3 +1,7 @@
+
+using System.Diagnostics;
+using Allure.Net.Commons;
+
 namespace API_BDD_Acceptance_Test.Hooks
 {
     using Reqnroll;
@@ -5,17 +9,26 @@ namespace API_BDD_Acceptance_Test.Hooks
     [Binding]
     public class Hooks
     {
+       
 
         [BeforeScenario]
-        public void BeforeScenario()
+        public void CleanAllureResult()
         {
-            Console.WriteLine("BeforeScenario");
+            AllureLifecycle.Instance.CleanupResultDirectory();
         }
 
         [AfterScenario]
         public void AfterScenario()
         {
-            Console.WriteLine("AfterScenario");
+            var process = new Process();
+            process.StartInfo.FileName = "allure";
+            process.StartInfo.Arguments = "generate Reports/allure-results --clean -o Reports/allure-report";
+            process.StartInfo.RedirectStandardOutput = true;
+            process.StartInfo.RedirectStandardError = true;
+            process.StartInfo.UseShellExecute = false;
+
+            process.Start();
+            process.WaitForExit();
         }
     }
 }

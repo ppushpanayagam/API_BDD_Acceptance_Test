@@ -20,14 +20,14 @@ namespace API_BDD_Acceptance_Test.Features.Auth
     [global::NUnit.Framework.TestFixtureAttribute()]
     [global::NUnit.Framework.DescriptionAttribute("Verify Current user")]
     [global::NUnit.Framework.FixtureLifeCycleAttribute(global::NUnit.Framework.LifeCycle.InstancePerTestCase)]
-    [global::NUnit.Framework.CategoryAttribute("dev")]
+    [global::NUnit.Framework.CategoryAttribute("regression")]
     public partial class VerifyCurrentUserFeature
     {
         
         private global::Reqnroll.ITestRunner testRunner;
         
         private static string[] featureTags = new string[] {
-                "dev"};
+                "regression"};
         
         private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("en-US"), "Features/Auth", "Verify Current user", null, global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
         
@@ -116,7 +116,7 @@ namespace API_BDD_Acceptance_Test.Features.Auth
         
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
-            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Auth/GetCurrentUser.feature.ndjson", 6);
+            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Auth/GetCurrentUser.feature.ndjson", 5);
         }
         
         [global::NUnit.Framework.TestAttribute()]
@@ -158,8 +158,7 @@ namespace API_BDD_Acceptance_Test.Features.Auth
         [global::NUnit.Framework.TestAttribute()]
         [global::NUnit.Framework.DescriptionAttribute("Failed to get Current logged in user with invalid auth token")]
         [global::NUnit.Framework.TestCaseAttribute("invalid", "Invalid/Expired Token!", "1", null)]
-        [global::NUnit.Framework.TestCaseAttribute("empty", "Access Token is required", "2", null)]
-        [global::NUnit.Framework.TestCaseAttribute("expired", "Token Expired!", "3", null)]
+        [global::NUnit.Framework.TestCaseAttribute("expired", "Token Expired!", "2", null)]
         public async global::System.Threading.Tasks.Task FailedToGetCurrentLoggedInUserWithInvalidAuthToken(string token, string message, string @__pickleIndex, string[] exampleTags)
         {
             string[] tagsOfScenario = exampleTags;

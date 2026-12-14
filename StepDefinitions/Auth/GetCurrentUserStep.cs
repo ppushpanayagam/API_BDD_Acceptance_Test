@@ -17,7 +17,7 @@ public class GetCurrentUserStep
     public GetCurrentUserStep(ScenarioData scenarioData, AuthService authService)
     {
         _scenarioData = scenarioData;
-        _authService = new AuthService();
+        _authService = authService;
     }
     
     [Given(@"the get current user request set with (.*) token")]
@@ -30,6 +30,7 @@ public class GetCurrentUserStep
     public async Task WhenTheGetCurrentUserRequestIsCalled()
     {
         _scenarioData.Response = await _authService.GetCurrentUser(_scenarioData.AccessToken!);
+        _scenarioData.ResponseContent = await _scenarioData.Response.Content.ReadAsStringAsync();
         _scenarioData.GetCurrentUserResponse = await ResponseHelper.DeserializeResponse<GetCurrentUserResponse>(_scenarioData.Response);
     }
 
@@ -44,6 +45,6 @@ public class GetCurrentUserStep
     [Then(@"the response message should be (.*)")]
     public void ThenTheResponseMessageShouldBe(string expectedMessage)
     {
-        _scenarioData.Response!.Content.Should().Be(expectedMessage);
+        _scenarioData.ResponseContent.Should().Contain(expectedMessage);
     }
 }
