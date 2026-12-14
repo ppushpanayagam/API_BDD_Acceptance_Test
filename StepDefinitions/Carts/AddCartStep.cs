@@ -13,7 +13,7 @@ public class AddCartStep
 {
     private readonly ScenarioData _scenarioData;
     private readonly CartService _cartService;
-    private AddCartRequest _addCartRequest;
+    private AddCartRequest? _addCartRequest;
 
     public AddCartStep(ScenarioData scenarioData, CartService cartService)
     {
@@ -61,7 +61,7 @@ public class AddCartStep
     [When(@"the Add to cart request is called")]
     public async Task WhenTheAddToCartRequestIsCalled()
     {
-        _scenarioData.Response = await _cartService.AddItemToCart(_addCartRequest);
+        _scenarioData.Response = await _cartService.AddItemToCart(_addCartRequest ?? throw new InvalidOperationException("AddCart Request was not Initiated"));
         _scenarioData.CartResponse = await ResponseHelper.DeserializeResponse<CartResponse>(_scenarioData.Response);
     }
 

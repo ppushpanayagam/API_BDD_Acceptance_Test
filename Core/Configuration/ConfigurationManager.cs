@@ -9,7 +9,7 @@ namespace API_BDD_Acceptance_Test.Core.Configuration
         {
             var configuration = new ConfigurationBuilder()
                 .SetBasePath(Directory.GetCurrentDirectory())
-                .AddJsonFile("Config/appsettings.json")
+                .AddJsonFile("Config/appSettings.json")
                 .Build();
             
             return configuration.GetSection("AppSettings")

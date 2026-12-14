@@ -16,7 +16,7 @@ namespace API_BDD_Acceptance_Test.StepDefinitions.Auth
         
         private readonly AuthService _authService;
         
-        private LoginRequest _loginRequest;
+        private LoginRequest? _loginRequest;
 
         public LoginStep(ScenarioData scenarioData, AuthService authService)
         {
@@ -37,7 +37,7 @@ namespace API_BDD_Acceptance_Test.StepDefinitions.Auth
         [When(@"the login POST request is called")]
         public async Task WhenILogin()
         {
-            _scenarioData.Response = await _authService.Login(_loginRequest);
+            _scenarioData.Response = await _authService.Login(_loginRequest ?? throw new InvalidOperationException("Login Request was not Initiated"));
             _scenarioData.ResponseContent = await _scenarioData.Response.Content.ReadAsStringAsync();
             if (_scenarioData.Response.IsSuccessStatusCode)
             {

@@ -1,4 +1,3 @@
-using System.Text.Json;
 using API_BDD_Acceptance_Test.Core.Constants;
 using API_BDD_Acceptance_Test.Core.Context;
 using API_BDD_Acceptance_Test.Models.Users;
@@ -15,7 +14,7 @@ public class AddNewUserStep
 {
     private AddUserRequest _addUserRequest;
     private readonly ScenarioData _scenarioData;
-    private readonly UserService _userService;
+    private readonly UserService? _userService;
 
     public AddNewUserStep(ScenarioData scenarioData, UserService userService)
     {
@@ -32,15 +31,15 @@ public class AddNewUserStep
     [When(@"the add new user request is called")]
     public async Task WhenTheAddNewUserRequestIsCalled()
     {
-        _scenarioData.Response = await _userService.AddNewUser(
-            _addUserRequest);
+        _scenarioData.Response = await _userService!.AddNewUser(
+            _addUserRequest ?? throw new InvalidOperationException("AddNewUser Request was not Initiated"));
         _scenarioData.AddNewUserResponse = await ResponseHelper.DeserializeResponse<AddNewUserResponse>(_scenarioData.Response);
     }
     
     [When(@"the add new user request is called with invalid endpoint")]
     public async Task WhenTheAddNewUserRequestIsCalledWithInvalidEndpoint()
     {
-        _scenarioData.Response = await _userService.AddNewUser(
+        _scenarioData.Response = await _userService!.AddNewUser(
             _addUserRequest, UserEndpoints.InvalidAddUser);
     }
 

@@ -1,4 +1,3 @@
-using System.Text.Json;
 using API_BDD_Acceptance_Test.Core.Context;
 using API_BDD_Acceptance_Test.Models.Products;
 using API_BDD_Acceptance_Test.Services;
@@ -13,7 +12,7 @@ public class UpdateProductStep
 {
     private readonly ScenarioData _scenarioData;
     private readonly ProductService _productService;
-    private UpdateProductRequest _updateProductRequest;
+    private UpdateProductRequest? _updateProductRequest;
     
     public UpdateProductStep(ScenarioData scenarioData,  ProductService productService)
     {
@@ -33,13 +32,13 @@ public class UpdateProductStep
     [When(@"the update product request is called with id (.*)")]
     public async Task WhenTheUpdateProductRequestIsCalledWithId(int id)
     {
-        _scenarioData.Response = await _productService.UpdateProduct(id, _updateProductRequest);
+        _scenarioData.Response = await _productService.UpdateProduct(id, _updateProductRequest ?? throw new InvalidOperationException("Update product request was not Initiated"));
         _scenarioData.UpdateProductResponse = await ResponseHelper.DeserializeResponse<UpdateProductResponse>(_scenarioData.Response);
     }
 
     [Then(@"the response should have updated title of the product")]
     public void ThenTheResponseShouldHaveUpdatedTitleOfTheProduct()
     {
-        _scenarioData.UpdateProductResponse!.Title.Should().Be(_updateProductRequest.Title);
+        _scenarioData.UpdateProductResponse!.Title.Should().Be(_updateProductRequest!.Title);
     }
 }

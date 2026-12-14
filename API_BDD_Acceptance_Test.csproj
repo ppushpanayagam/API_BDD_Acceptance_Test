@@ -39,7 +39,7 @@
     </ItemGroup>
 
   <ItemGroup>
-    <None Update="Config/appsettings.json">
+    <None Update="Config\appSettings.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
