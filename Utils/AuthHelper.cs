@@ -10,7 +10,7 @@ public static class AuthHelper
     {
         var path = Path.Combine(
             AppContext.BaseDirectory,
-            "fixtures",
+            "Fixtures",
             "AuthTokens.json");
     var json = File.ReadAllText(path);
     
