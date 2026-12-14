@@ -105,15 +105,6 @@ namespace API_BDD_Acceptance_Test.Features.Cart
             await testRunner.CollectScenarioErrorsAsync();
         }
         
-        public virtual async global::System.Threading.Tasks.Task FeatureBackgroundAsync()
-        {
-#line 4
-    #line hidden
-#line 5
-        await testRunner.GivenAsync("the user is authenticated", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
-#line hidden
-        }
-        
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
             return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Cart/DeleteCart.feature.ndjson", 4);
@@ -129,7 +120,7 @@ namespace API_BDD_Acceptance_Test.Features.Cart
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Successfully delete a cart with valid Id", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 7
+#line 4
     this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -139,16 +130,13 @@ namespace API_BDD_Acceptance_Test.Features.Cart
             else
             {
                 await this.ScenarioStartAsync();
-#line 4
-    await this.FeatureBackgroundAsync();
-#line hidden
-#line 8
+#line 5
         await testRunner.WhenAsync("the delete cart request is called with valid 1", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 9
+#line 6
         await testRunner.ThenAsync("the response status code should be 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 10
+#line 7
             await testRunner.AndAsync("the deleted cart id 1 should be in the response", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }
@@ -165,7 +153,7 @@ namespace API_BDD_Acceptance_Test.Features.Cart
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Failed to delete a cart with invalid Id", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 12
+#line 9
     this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -175,13 +163,10 @@ namespace API_BDD_Acceptance_Test.Features.Cart
             else
             {
                 await this.ScenarioStartAsync();
-#line 4
-    await this.FeatureBackgroundAsync();
-#line hidden
-#line 13
+#line 10
         await testRunner.WhenAsync("the delete cart request is called with valid 6365463", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 14
+#line 11
         await testRunner.ThenAsync("the response status code should be 404", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }

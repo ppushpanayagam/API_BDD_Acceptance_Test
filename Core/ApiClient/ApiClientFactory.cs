@@ -1,3 +1,5 @@
+using API_BDD_Acceptance_Test.Core.Configuration;
+
 namespace API_BDD_Acceptance_Test.Core.ApiClient;
 
 public static class ApiClientFactory
@@ -6,9 +8,11 @@ public static class ApiClientFactory
 
     static ApiClientFactory()
     {
+        var settings = ConfigurationManager.GetSettings();
         var httpClient = new HttpClient
         {
-            BaseAddress = new Uri("https://dummyjson.com")
+            BaseAddress = new Uri(settings.BaseUrl),
+            Timeout = TimeSpan.FromSeconds(settings.Timeout)
         };
         
         ApiClient = new HttpApiClient(httpClient);

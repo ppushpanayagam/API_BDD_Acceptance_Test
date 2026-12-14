@@ -170,7 +170,7 @@ namespace API_BDD_Acceptance_Test.Features.Auth
       await testRunner.WhenAsync("the login POST request is called", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
 #line 12
-      await testRunner.ThenAsync("the user failed to log in", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+      await testRunner.ThenAsync("the login should fail with \"Invalid credentials\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -203,7 +203,7 @@ namespace API_BDD_Acceptance_Test.Features.Auth
       await testRunner.WhenAsync("the login POST request is called", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
 #line 17
-      await testRunner.ThenAsync("the user failed to log in", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+      await testRunner.ThenAsync("the login should fail with \"Invalid credentials\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -236,7 +236,7 @@ namespace API_BDD_Acceptance_Test.Features.Auth
         await testRunner.WhenAsync("the login POST request is called", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
 #line 22
-        await testRunner.ThenAsync("the user failed to log in", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+        await testRunner.ThenAsync("the login should fail with \"Username and password required\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

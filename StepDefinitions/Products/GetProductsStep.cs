@@ -18,7 +18,7 @@ public class GetProductsStep
     public GetProductsStep(ScenarioData scenarioData, ProductService productService)
     {
         _scenarioData = scenarioData;
-        _productService = new ProductService();
+        _productService = productService;
     }
 
     [When(@"the get product request is called with valid parameter ""(.*)""")]

@@ -105,15 +105,6 @@ namespace API_BDD_Acceptance_Test.Features.Users
             await testRunner.CollectScenarioErrorsAsync();
         }
         
-        public virtual async global::System.Threading.Tasks.Task FeatureBackgroundAsync()
-        {
-#line 4
-    #line hidden
-#line 5
-        await testRunner.GivenAsync("the user is authenticated", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
-#line hidden
-        }
-        
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
             return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Users/GetUsers.feature.ndjson", 4);
@@ -129,7 +120,7 @@ namespace API_BDD_Acceptance_Test.Features.Users
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Successfully get all the users", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 7
+#line 4
     this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -139,13 +130,10 @@ namespace API_BDD_Acceptance_Test.Features.Users
             else
             {
                 await this.ScenarioStartAsync();
-#line 4
-    await this.FeatureBackgroundAsync();
-#line hidden
-#line 8
+#line 5
         await testRunner.WhenAsync("the get users request is called", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 9
+#line 6
         await testRunner.ThenAsync("there should be 6 users with \"Red\" hair", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
@@ -162,7 +150,7 @@ namespace API_BDD_Acceptance_Test.Features.Users
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Failed to get all the users with invalid endpoint", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 11
+#line 8
     this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -172,13 +160,10 @@ namespace API_BDD_Acceptance_Test.Features.Users
             else
             {
                 await this.ScenarioStartAsync();
-#line 4
-    await this.FeatureBackgroundAsync();
-#line hidden
-#line 12
+#line 9
         await testRunner.WhenAsync("the get users request is called with invalid endpoint", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 13
+#line 10
         await testRunner.ThenAsync("the response status code should be 404", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }

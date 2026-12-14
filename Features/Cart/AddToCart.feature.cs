@@ -105,15 +105,6 @@ namespace API_BDD_Acceptance_Test.Features.Cart
             await testRunner.CollectScenarioErrorsAsync();
         }
         
-        public virtual async global::System.Threading.Tasks.Task FeatureBackgroundAsync()
-        {
-#line 4
-    #line hidden
-#line 5
-        await testRunner.GivenAsync("the user is authenticated", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
-#line hidden
-        }
-        
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
             return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/Cart/AddToCart.feature.ndjson", 3);
@@ -129,7 +120,7 @@ namespace API_BDD_Acceptance_Test.Features.Cart
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Successfully add the products to cart with valid details", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 7
+#line 4
     this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -139,19 +130,16 @@ namespace API_BDD_Acceptance_Test.Features.Cart
             else
             {
                 await this.ScenarioStartAsync();
-#line 4
-    await this.FeatureBackgroundAsync();
-#line hidden
-#line 8
+#line 5
         await testRunner.GivenAsync("the add to cart request set with valid details", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 9
+#line 6
         await testRunner.WhenAsync("the Add to cart request is called", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 10
+#line 7
         await testRunner.ThenAsync("the response status code should be 201", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 11
+#line 8
             await testRunner.AndAsync("verify the total discounted percentage", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }

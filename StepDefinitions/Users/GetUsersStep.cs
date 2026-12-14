@@ -19,7 +19,7 @@ public class GetUsersStep
     public GetUsersStep(ScenarioData scenarioData, UserService userService)
     {
         _scenarioData = scenarioData;
-        _userService = new UserService();
+        _userService = userService;
     }
     
     [When(@"the get users request is called")]

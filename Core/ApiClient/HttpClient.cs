@@ -15,8 +15,8 @@ namespace API_BDD_Acceptance_Test.Core.ApiClient
             string endpoint,
             string? token)
         {
-            SetAuthorizationHeader(token);
-            return await  _httpClient.GetAsync(endpoint);
+            using var request = CreateRequest(HttpMethod.Get, endpoint, token);
+            return await _httpClient.SendAsync(request);
         }
 
         public async Task<HttpResponseMessage> PostAsync(
@@ -24,8 +24,8 @@ namespace API_BDD_Acceptance_Test.Core.ApiClient
             object payload,
             string? token)
         {
-            SetAuthorizationHeader(token);
-            return await _httpClient.PostAsJsonAsync(endpoint, payload);   
+            using var request = CreateRequest(HttpMethod.Post, endpoint, token, payload);
+            return await _httpClient.SendAsync(request);   
         }
 
         public async Task<HttpResponseMessage> PutAsync(
@@ -33,26 +33,37 @@ namespace API_BDD_Acceptance_Test.Core.ApiClient
             object payload,
             string? token)
         {
-            SetAuthorizationHeader(token);
-            return await _httpClient.PutAsJsonAsync(endpoint, payload);
+            using var request = CreateRequest(HttpMethod.Put, endpoint, token, payload);
+            return await _httpClient.SendAsync(request);
         }
 
         public async Task<HttpResponseMessage> DeleteAsync(
             string endpoint,
             string? token)
         {
-            SetAuthorizationHeader(token);
-            return await _httpClient.DeleteAsync(endpoint);
+            using var request = CreateRequest(HttpMethod.Delete, endpoint, token);
+            return await _httpClient.SendAsync(request);
         }
 
-        private void SetAuthorizationHeader(string? token)
+        private HttpRequestMessage CreateRequest(
+                HttpMethod method,
+                string endpoint,
+                string? token,
+                object? payload = null
+            )
         {
-            _httpClient.DefaultRequestHeaders.Authorization = null;
+            var request = new HttpRequestMessage(method, endpoint);
+            if (payload != null)
+            {
+                request.Content = JsonContent.Create(payload);
+            }
 
             if (!string.IsNullOrEmpty(token))
             {
-                _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(token);
+                request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
             }
+            
+            return request;
         }
     }
 }

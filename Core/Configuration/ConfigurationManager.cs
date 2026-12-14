@@ -1,15 +1,20 @@
+
 using Microsoft.Extensions.Configuration;
 
-namespace API_BDD_Acceptance_Test.Models.Auth.Services
+namespace API_BDD_Acceptance_Test.Core.Configuration
 {
-    public class ConfigurationManager
+    public static class ConfigurationManager
     {
-        private static IConfigurationRoot? _configuration;
-
-        public static IConfigurationRoot Configuration =>
-            _configuration ??= new ConfigurationBuilder()
+        public static AppSettings GetSettings()
+        {
+            var configuration = new ConfigurationBuilder()
                 .SetBasePath(Directory.GetCurrentDirectory())
                 .AddJsonFile("Config/appsettings.json")
                 .Build();
+            
+            return configuration.GetSection("AppSettings")
+                .Get<AppSettings>()!;
+        }
+            
     }
 }

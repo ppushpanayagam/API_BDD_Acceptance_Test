@@ -18,7 +18,7 @@ public class UpdateProductStep
     public UpdateProductStep(ScenarioData scenarioData,  ProductService productService)
     {
         _scenarioData = scenarioData;
-        _productService = new ProductService();
+        _productService = productService;
     }
 
     [Given(@"the update product request set with valid details")]

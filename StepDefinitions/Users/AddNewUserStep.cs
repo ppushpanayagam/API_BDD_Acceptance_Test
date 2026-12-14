@@ -20,7 +20,7 @@ public class AddNewUserStep
     public AddNewUserStep(ScenarioData scenarioData, UserService userService)
     {
         _scenarioData = scenarioData;
-        _userService = new UserService();
+        _userService = userService;
     }
 
     [Given(@"the add new user request set with valid details")]

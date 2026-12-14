@@ -38,12 +38,22 @@ namespace API_BDD_Acceptance_Test.StepDefinitions.Auth
         public async Task WhenILogin()
         {
             _scenarioData.Response = await _authService.Login(_loginRequest);
+            _scenarioData.ResponseContent = await _scenarioData.Response.Content.ReadAsStringAsync();
+            if (_scenarioData.Response.IsSuccessStatusCode)
+            {
+                _scenarioData.LoginResponse = await ResponseHelper.DeserializeResponse<LoginResponse>(
+                    _scenarioData.Response);
+            }
         }
 
         [Then(@"the user logged in successfully")]
         public void ThenTheLoginRequestIsValid()
         {
             _scenarioData.Response!.StatusCode.Should().Be(HttpStatusCode.OK);
+            _scenarioData.LoginResponse.Should().NotBeNull();
+            _scenarioData.LoginResponse!.AccessToken.Should().NotBeNullOrEmpty();
+            _scenarioData.LoginResponse!.FirstName.Should().Be("Emily");
+            _scenarioData.LoginResponse!.LastName.Should().Be("Johnson");
         }
         
         [Given(@"the user set with invalid username")]
@@ -66,10 +76,11 @@ namespace API_BDD_Acceptance_Test.StepDefinitions.Auth
             };
         }
         
-        [Then(@"the user failed to log in")]
-        public void ThenTheUserFailedToLogIn()
+        [Then(@"the login should fail with ""(.*)""")]
+        public void ThenTheLoginShouldFailWith(string expectedMessage)
         {
             _scenarioData.Response!.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+            _scenarioData.ResponseContent.Should().Contain(expectedMessage);
         }
         
         [Given(@"the user set with empty credentials")]
@@ -78,7 +89,7 @@ namespace API_BDD_Acceptance_Test.StepDefinitions.Auth
             _loginRequest = new LoginRequest
             {
                 Username = "emilys",
-                Password = "password",
+                Password = string.Empty,
             };
         }
 

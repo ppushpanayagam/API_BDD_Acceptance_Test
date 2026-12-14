@@ -17,7 +17,7 @@ public class DeleteCartStep
     public DeleteCartStep(ScenarioData scenarioData, CartService cartService)
     {
         _scenarioData = scenarioData;
-        _cartService = new CartService();
+        _cartService = cartService;
     }
 
     [When(@"the delete cart request is called with valid (.*)")]

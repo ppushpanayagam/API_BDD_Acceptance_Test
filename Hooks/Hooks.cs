@@ -17,8 +17,8 @@ namespace API_BDD_Acceptance_Test.Hooks
             AllureLifecycle.Instance.CleanupResultDirectory();
         }
 
-        [AfterScenario]
-        public void AfterScenario()
+        [AfterTestRun]
+        public static void AfterTestRun()
         {
             var process = new Process();
             process.StartInfo.FileName = "allure";

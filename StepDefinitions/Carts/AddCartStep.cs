@@ -18,7 +18,7 @@ public class AddCartStep
     public AddCartStep(ScenarioData scenarioData, CartService cartService)
     {
         _scenarioData = scenarioData;
-        _cartService = new CartService();
+        _cartService = cartService;
     }
 
     [Given(@"the add to cart request set with valid details")]
@@ -70,6 +70,10 @@ public class AddCartStep
     {
         var total = _scenarioData.CartResponse!.Total;
         var discountedTotal = _scenarioData.CartResponse!.DiscountedTotal;
+
+        total.Should().BeGreaterThan(0);
+        discountedTotal.Should().BeGreaterThan(0);
+        discountedTotal.Should().BeLessThanOrEqualTo(total!.Value);
         var discountPercentage = ((total - discountedTotal) / total) * 100;
         
         discountPercentage.Should().BeApproximately(9.90m, 0.01m);
