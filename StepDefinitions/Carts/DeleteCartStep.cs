@@ -2,6 +2,8 @@ using System.Text.Json;
 using API_BDD_Acceptance_Test.Core.Context;
 using API_BDD_Acceptance_Test.Models.Carts;
 using API_BDD_Acceptance_Test.Services;
+using API_BDD_Acceptance_Test.Utils;
+using FluentAssertions;
 using Reqnroll;
 
 namespace API_BDD_Acceptance_Test.StepDefinitions.Carts;
@@ -22,18 +24,12 @@ public class DeleteCartStep
     public async Task WhenTheDeleteCartRequestIsCalledWithValid(int cartId)
     {
         _scenarioData.Response = await _cartService.DeleteCart(cartId);
-        _scenarioData.ResponseContent = await _scenarioData.Response.Content.ReadAsStringAsync();
-        _scenarioData.CartResponse = JsonSerializer.Deserialize<CartResponse>(
-            _scenarioData.ResponseContent,
-            new JsonSerializerOptions
-            {
-                PropertyNameCaseInsensitive = true
-            });
+        _scenarioData.CartResponse = await ResponseHelper.DeserializeResponse<CartResponse>(_scenarioData.Response);
     }
 
-    [Then(@"I delete a cart")]
-    public void WhenIDeleteACart()
+    [Then(@"the deleted cart id (.*) should be in the response")]
+    public void ThenTheDeletedCartIdShouldBeInTheResponse(int cartId)
     {
-        
+        _scenarioData.CartResponse!.Id.Should().Be(cartId);
     }
 }

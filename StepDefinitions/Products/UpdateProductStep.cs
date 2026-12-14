@@ -2,6 +2,7 @@ using System.Text.Json;
 using API_BDD_Acceptance_Test.Core.Context;
 using API_BDD_Acceptance_Test.Models.Products;
 using API_BDD_Acceptance_Test.Services;
+using API_BDD_Acceptance_Test.Utils;
 using FluentAssertions;
 using Reqnroll;
 
@@ -33,13 +34,7 @@ public class UpdateProductStep
     public async Task WhenTheUpdateProductRequestIsCalledWithId(int id)
     {
         _scenarioData.Response = await _productService.UpdateProduct(id, _updateProductRequest);
-        _scenarioData.ResponseContent = await _scenarioData.Response.Content.ReadAsStringAsync();
-        _scenarioData.UpdateProductResponse = JsonSerializer.Deserialize<UpdateProductResponse>(
-            _scenarioData.ResponseContent, 
-            new JsonSerializerOptions
-            {
-                PropertyNameCaseInsensitive = true
-            });
+        _scenarioData.UpdateProductResponse = await ResponseHelper.DeserializeResponse<UpdateProductResponse>(_scenarioData.Response);
     }
 
     [Then(@"the response should have updated title of the product")]

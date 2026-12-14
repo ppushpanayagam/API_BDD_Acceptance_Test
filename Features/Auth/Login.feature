@@ -1,3 +1,4 @@
+@regression
 Feature: Verify Login feature
   
   Scenario: Successfully log in with valid credentials

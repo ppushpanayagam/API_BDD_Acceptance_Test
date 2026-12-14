@@ -20,12 +20,14 @@ namespace API_BDD_Acceptance_Test.Features.Auth
     [global::NUnit.Framework.TestFixtureAttribute()]
     [global::NUnit.Framework.DescriptionAttribute("Verify Current user")]
     [global::NUnit.Framework.FixtureLifeCycleAttribute(global::NUnit.Framework.LifeCycle.InstancePerTestCase)]
+    [global::NUnit.Framework.CategoryAttribute("dev")]
     public partial class VerifyCurrentUserFeature
     {
         
         private global::Reqnroll.ITestRunner testRunner;
         
-        private static string[] featureTags = ((string[])(null));
+        private static string[] featureTags = new string[] {
+                "dev"};
         
         private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("en-US"), "Features/Auth", "Verify Current user", null, global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
         
@@ -105,9 +107,9 @@ namespace API_BDD_Acceptance_Test.Features.Auth
         
         public virtual async global::System.Threading.Tasks.Task FeatureBackgroundAsync()
         {
-#line 3
-    #line hidden
 #line 4
+    #line hidden
+#line 5
         await testRunner.GivenAsync("the user is authenticated", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
         }
@@ -127,7 +129,7 @@ namespace API_BDD_Acceptance_Test.Features.Auth
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Successfully verify Current logged in user", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 6
+#line 7
     this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -137,14 +139,17 @@ namespace API_BDD_Acceptance_Test.Features.Auth
             else
             {
                 await this.ScenarioStartAsync();
-#line 3
+#line 4
     await this.FeatureBackgroundAsync();
 #line hidden
-#line 7
+#line 8
         await testRunner.WhenAsync("the get current user request is called", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 8
+#line 9
         await testRunner.ThenAsync("the response status code should be 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+#line 10
+            await testRunner.AndAsync("the user details should be in the response", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -165,7 +170,7 @@ namespace API_BDD_Acceptance_Test.Features.Auth
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Failed to get Current logged in user with invalid auth token", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
-#line 10
+#line 12
     this.ScenarioInitialize(scenarioInfo, ruleInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -175,19 +180,19 @@ namespace API_BDD_Acceptance_Test.Features.Auth
             else
             {
                 await this.ScenarioStartAsync();
-#line 3
+#line 4
     await this.FeatureBackgroundAsync();
 #line hidden
-#line 11
+#line 13
         await testRunner.GivenAsync(string.Format("the get current user request set with {0} token", token), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 12
+#line 14
         await testRunner.WhenAsync("the get current user request is called", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 13
+#line 15
         await testRunner.ThenAsync("the response status code should be 401", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 14
+#line 16
             await testRunner.AndAsync(string.Format("the response message should be {0}", message), ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }

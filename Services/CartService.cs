@@ -14,11 +14,11 @@ public class CartService
     
     public async Task<HttpResponseMessage> DeleteCart(int id)
     {
-        return await _apiClient.DeleteAsync($"cart/{id}");
+        return await _apiClient.DeleteAsync($"{CartEndpoints.DeleteCart}/{id}");
     }
 
-    public async Task<HttpResponseMessage> AddItemToCart(CartRequest request)
+    public async Task<HttpResponseMessage> AddItemToCart(AddCartRequest request)
     {
-        return await _apiClient.PostAsync(CartEndpoints.DeleteCart, request);
+        return await _apiClient.PostAsync(CartEndpoints.AddCart, request);
     }
 }

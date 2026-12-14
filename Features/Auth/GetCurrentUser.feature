@@ -1,3 +1,4 @@
+@dev
 Feature: Verify Current user
 
     Background: 
@@ -6,6 +7,7 @@ Feature: Verify Current user
     Scenario: Successfully verify Current logged in user
         When the get current user request is called
         Then the response status code should be 200
+            And the user details should be in the response
         
     Scenario Outline: Failed to get Current logged in user with invalid auth token
         Given  the get current user request set with <token> token

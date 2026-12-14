@@ -26,8 +26,7 @@ public class GetUsersStep
     public async Task WhenTheGetUsersRequestIsCalled()
     {
         _scenarioData.Response = await _userService.GetUsers();
-        _scenarioData.ResponseContent = await _scenarioData.Response.Content.ReadAsStringAsync();
-        _scenarioData.GetUsersResponse = JsonSerializer.Deserialize<GetUsersResponse>(_scenarioData.ResponseContent!, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        _scenarioData.GetUsersResponse = await ResponseHelper.DeserializeResponse<GetUsersResponse>(_scenarioData.Response);
     }
     
     [When(@"the get users request is called with invalid endpoint")]

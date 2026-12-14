@@ -2,6 +2,7 @@ using System.Text.Json;
 using API_BDD_Acceptance_Test.Core.Context;
 using API_BDD_Acceptance_Test.Models.Products;
 using API_BDD_Acceptance_Test.Services;
+using API_BDD_Acceptance_Test.Utils;
 using FluentAssertions;
 using Reqnroll;
 using Reqnroll.Formatters.PayloadProcessing.Cucumber;
@@ -24,13 +25,7 @@ public class GetProductsStep
     public async Task WhenTheGetProductRequestIsCalledWithValidParameter(string phoneTitle)
     {
         _scenarioData.Response = await _productService.GetProductByName(phoneTitle);
-        _scenarioData.ResponseContent = await _scenarioData.Response.Content.ReadAsStringAsync();
-        _scenarioData.SearchProductResponse = JsonSerializer.Deserialize<SearchProductResponse>(
-            _scenarioData.ResponseContent,
-            new JsonSerializerOptions
-            {
-                PropertyNameCaseInsensitive = true
-            });
+        _scenarioData.SearchProductResponse = await ResponseHelper.DeserializeResponse<SearchProductResponse>(_scenarioData.Response);
     }
 
     [Then(@"the product ""(.*)"" price should be (.*)")]
@@ -44,12 +39,7 @@ public class GetProductsStep
     public async Task WhenTheGetProductRequestIsCalledWithValidPosition(int position)
     {
         _scenarioData.Response = await _productService.GetProductByPosition(position);
-        _scenarioData.ResponseContent = await _scenarioData.Response.Content.ReadAsStringAsync();
-        _scenarioData.SearchProductResponse = JsonSerializer.Deserialize<SearchProductResponse>(
-            _scenarioData.ResponseContent, new JsonSerializerOptions
-            {
-                PropertyNameCaseInsensitive = true
-            });
+        _scenarioData.SearchProductResponse = await ResponseHelper.DeserializeResponse<SearchProductResponse>(_scenarioData.Response);
     }
 
     [Then(@"the 15th product Id should be (.*)")]

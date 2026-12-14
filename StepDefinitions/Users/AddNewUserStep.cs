@@ -3,6 +3,7 @@ using API_BDD_Acceptance_Test.Core.Constants;
 using API_BDD_Acceptance_Test.Core.Context;
 using API_BDD_Acceptance_Test.Models.Users;
 using API_BDD_Acceptance_Test.Services;
+using API_BDD_Acceptance_Test.Utils;
 using FluentAssertions;
 using Reqnroll;
 using Reqnroll.Formatters.PayloadProcessing.Cucumber;
@@ -33,10 +34,7 @@ public class AddNewUserStep
     {
         _scenarioData.Response = await _userService.AddNewUser(
             _addUserRequest);
-        _scenarioData.ResponseContent = await _scenarioData.Response.Content.ReadAsStringAsync();
-        _scenarioData.AddNewUserResponse = JsonSerializer.Deserialize<AddNewUserResponse>(
-            _scenarioData.ResponseContent,
-            new JsonSerializerOptions{PropertyNameCaseInsensitive = true});
+        _scenarioData.AddNewUserResponse = await ResponseHelper.DeserializeResponse<AddNewUserResponse>(_scenarioData.Response);
     }
     
     [When(@"the add new user request is called with invalid endpoint")]

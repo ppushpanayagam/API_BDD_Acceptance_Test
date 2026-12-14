@@ -8,6 +8,7 @@ using Reqnroll;
 
 namespace API_BDD_Acceptance_Test.StepDefinitions.Auth;
 
+[Binding]
 public class GetCurrentUserStep
 {
     private readonly ScenarioData _scenarioData;
@@ -29,15 +30,20 @@ public class GetCurrentUserStep
     public async Task WhenTheGetCurrentUserRequestIsCalled()
     {
         _scenarioData.Response = await _authService.GetCurrentUser(_scenarioData.AccessToken!);
-        _scenarioData.ResponseContent = await _scenarioData.Response.Content.ReadAsStringAsync();
-        _scenarioData.GetCurrentUserResponse = JsonSerializer.Deserialize<GetCurrentUserResponse>(_scenarioData.ResponseContent);
+        _scenarioData.GetCurrentUserResponse = await ResponseHelper.DeserializeResponse<GetCurrentUserResponse>(_scenarioData.Response);
     }
 
-    [Then(@"the response status code should be (.*)")]
-    public void ThenTheResponseStatusCodeShouldBe(int statusCode)
+    [Then(@"the user details should be in the response")]
+    public void ThenTheUserDetailsShouldBeInTheResponse()
     {
         _scenarioData.GetCurrentUserResponse!.Id.Should().Be(1);
         _scenarioData.GetCurrentUserResponse!.FirstName.Should().Be("Emily");
         _scenarioData.GetCurrentUserResponse!.LastName.Should().Be("Johnson");
+    }
+
+    [Then(@"the response message should be (.*)")]
+    public void ThenTheResponseMessageShouldBe(string expectedMessage)
+    {
+        _scenarioData.Response!.Content.Should().Be(expectedMessage);
     }
 }
