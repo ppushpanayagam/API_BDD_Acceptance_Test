@@ -1,4 +1,3 @@
-
 using System.Diagnostics;
 using Allure.Net.Commons;
 
@@ -9,12 +8,15 @@ namespace API_BDD_Acceptance_Test.Hooks
     [Binding]
     public class Hooks
     {
+        private static readonly string ProjectRoot = Path.GetFullPath(
+            Path.Combine(AppContext.BaseDirectory, "../../../"));
+        private static readonly string ResultPath = Path.Combine(ProjectRoot, "Reports", "allure-results");
+        private static readonly string ReportPath = Path.Combine(ProjectRoot, "Reports", "allure-report");
        
 
         [BeforeTestRun]
         public static void CleanAllureResult()
         {
-            Directory.CreateDirectory("Reports");
             AllureLifecycle.Instance.CleanupResultDirectory();
         }
 
@@ -23,7 +25,7 @@ namespace API_BDD_Acceptance_Test.Hooks
         {
             var process = new Process();
             process.StartInfo.FileName = "allure";
-            process.StartInfo.Arguments = "generate Reports/allure-results --clean -o Reports/allure-report";
+            process.StartInfo.Arguments = $"generate \"{ResultPath}\" --clean --single-file -o \"{ReportPath}\"";
             process.StartInfo.RedirectStandardOutput = true;
             process.StartInfo.RedirectStandardError = true;
             process.StartInfo.UseShellExecute = false;
@@ -37,6 +39,14 @@ namespace API_BDD_Acceptance_Test.Hooks
             {
                 throw new Exception($"Allure Report is not generated {error}");
             }
+            
+            var indexFile = Path.Combine(ReportPath, "index.html");
+            Process.Start(new ProcessStartInfo
+            {
+                FileName   = "open",
+                Arguments = $"\"{indexFile}\"",
+                UseShellExecute = false,
+            });
         }
     }
 }
