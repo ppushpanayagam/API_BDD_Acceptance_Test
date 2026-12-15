@@ -14,6 +14,7 @@ namespace API_BDD_Acceptance_Test.Hooks
         [BeforeTestRun]
         public static void CleanAllureResult()
         {
+            Directory.CreateDirectory("Reports");
             AllureLifecycle.Instance.CleanupResultDirectory();
         }
 
