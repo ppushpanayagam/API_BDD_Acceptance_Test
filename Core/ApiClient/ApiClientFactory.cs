@@ -9,6 +9,11 @@ public static class ApiClientFactory
     static ApiClientFactory()
     {
         var settings = ConfigurationManager.GetSettings();
+
+        if (string.IsNullOrWhiteSpace(settings.BaseUrl))
+        {
+            throw new InvalidOperationException("Base URL was not configured");
+        }
         var httpClient = new HttpClient
         {
             BaseAddress = new Uri(settings.BaseUrl),

@@ -26,11 +26,11 @@ public static class AuthHelper
     
     public static string GetToken(string tokenType)
     {
-        return tokenType.ToLower() switch
+        return tokenType.ToLowerInvariant() switch
         {
-            "invalid" => Tokens.InvalidToken,
-            "empty" => string.Empty,
-            "expired" => Tokens.ExpiredToken,
+            "invalid" => Tokens.InvalidToken ?? throw new InvalidOperationException("Invalid Token not found"),
+            "empty" => string.Empty ?? throw new InvalidOperationException("Empty Token not found"),
+            "expired" => Tokens.ExpiredToken ?? throw new InvalidOperationException("Expired Token not found"),
             _=> throw new ArgumentException($"Invalid token type: {tokenType}")
         };
     }
@@ -38,7 +38,7 @@ public static class AuthHelper
 
 public class AuthTokens
 {
-    public string? InvalidToken { get; set; }
-    public string? ExpiredToken { get; set; }
-    public string? EmptyToken { get; set; }
+    public string? InvalidToken { get; set; } = string.Empty;
+    public string? ExpiredToken { get; set; } = string.Empty;
+    public string? EmptyToken { get; set; } = string.Empty;
 }
